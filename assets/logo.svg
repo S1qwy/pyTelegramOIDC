@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">pyTelegramOIDC</title>
+  <defs>
+    <linearGradient id="sky" x1="20" y1="8" x2="95" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#43c7ff"/>
+      <stop offset="1" stop-color="#0073ce"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#sky)"/>
+  <path fill="#fff" d="M22 56 88 30Q96 27 94 36L83 88Q82 95 75 90L51 72 77 47Q80 44 76 46L41 66 23 61Q17 59 22 56Z"/>
+  <path fill="#b9e8ff" d="M41 66 76 46Q80 44 77 47L51 72 49 87Z"/>
+  <path fill="#80cefb" d="M49 87 51 72 61 79 53 86Q51 88 49 87Z"/>
+  <circle cx="99" cy="99" r="26" fill="#132f4c" stroke="#fff" stroke-width="4"/>
+  <path d="m87 99 8 8 16-17" stroke="#5fe4ce" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
