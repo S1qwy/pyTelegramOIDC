@@ -1,24 +1,22 @@
+"""Random values for independent login attempts."""
+
 import base64
 import hashlib
-import os
 import secrets
 
+
 def generate_pkce_pair() -> tuple[str, str]:
-    """
-    Генерирует пару code_verifier и code_challenge для PKCE (метод S256).
-    
-    :return: Кортеж (code_verifier, code_challenge)
-    """
-    # Генерируем случайную строку (от 43 до 128 символов)
-    verifier_bytes = os.urandom(32)
-    code_verifier = base64.urlsafe_b64encode(verifier_bytes).decode('utf-8').rstrip('=')
-    
-    # Хешируем SHA256 и кодируем в Base64URL
-    challenge_bytes = hashlib.sha256(code_verifier.encode('utf-8')).digest()
-    code_challenge = base64.urlsafe_b64encode(challenge_bytes).decode('utf-8').rstrip('=')
-    
-    return code_verifier, code_challenge
+    """Return a new RFC 7636 verifier and its unpadded S256 challenge."""
+    verifier = secrets.token_urlsafe(32)
+    digest = hashlib.sha256(verifier.encode("ascii")).digest()
+    return verifier, base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
+
 
 def generate_state() -> str:
-    """Генерирует случайную строку для параметра state (защита от CSRF)."""
+    """Return an unpredictable OAuth state value."""
+    return secrets.token_urlsafe(32)
+
+
+def generate_nonce() -> str:
+    """Return an independent OIDC nonce for a single login."""
     return secrets.token_urlsafe(32)
